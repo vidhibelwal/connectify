@@ -1,0 +1,31 @@
+{
+  "name": "connectify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Connectify: real-time chat and collaboration application",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/setup-env.js",
+    "dev": "concurrently -k -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server --",
+    "lint": "npm run lint -w server && npm run lint -w client",
+    "test": "npm run test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "overrides": {
+    "mongodb": "^7.9.1",
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
+  }
+}
